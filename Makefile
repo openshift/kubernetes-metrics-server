@@ -1,6 +1,6 @@
 # Common User-Settable Flags
 # --------------------------
-REGISTRY?=gcr.io/k8s-staging-metrics-server
+REGISTRY?=us-central1-docker.pkg.dev/k8s-staging-images/metrics-server
 ARCH?=amd64
 OS?=linux
 BINARY_NAME?=metrics-server-$(OS)-$(ARCH)
@@ -81,7 +81,7 @@ CONTAINER_ARCH_TARGETS=$(addprefix container-,$(ALL_ARCHITECTURES))
 container:
 	# Pull base image explicitly. Keep in sync with Dockerfile, otherwise
 	# GCB builds will start failing.
-	${CONTAINER_CLI} pull golang:1.26.10
+	${CONTAINER_CLI} pull golang:1.26.12
 	${CONTAINER_CLI} build -t $(REGISTRY)/metrics-server-$(ARCH):$(CHECKSUM) --build-arg ARCH=$(ARCH) --build-arg GIT_TAG=$(GIT_TAG) --build-arg GIT_COMMIT=$(GIT_COMMIT) .
 
 .PHONY: container-all
